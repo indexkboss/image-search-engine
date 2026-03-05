@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" type="image/png" href="pic.png">
+    <title>ImageSearch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="header-logo">
+                <h1 class="header-title">ImageSearch</h1>
+            </div>
+            <p class="header-tagline">Discover millions of beautiful images from around the world</p>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="nav-brand">ImageSearch</div>
+        <div class="nav-links">
+            <button id="home-nav" class="nav-btn active">
+                🔍 Search
+            </button>
+            <button id="favorites-nav" class="nav-btn">
+                ❤️ Favorites
+                <span id="favorites-count" class="fav-count">0</span>
+            </button>
+            <button id="theme-toggle" class="nav-btn">
+                🌙
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div id="search-page">
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <form id="search-form">
+                        <input type="text" id="search-box" placeholder="Search images..." autocomplete="off">
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <select id="orientation-filter" class="filter-select">
+                        <option value="all">All orientations</option>
+                        <option value="landscape">Landscape</option>
+                        <option value="portrait">Portrait</option>
+                        <option value="squarish">Square</option>
+                    </select>
+                    
+                    <select id="color-filter" class="filter-select">
+                        <option value="all">All colors</option>
+                        <option value="black_and_white">B&W</option>
+                        <option value="black">Black</option>
+                        <option value="white">White</option>
+                        <option value="blue">Blue</option>
+                        <option value="green">Green</option>
+                        <option value="red">Red</option>
+                    </select>
+                    
+                    <select id="sort-filter" class="filter-select">
+                        <option value="relevant">Most relevant</option>
+                        <option value="latest">Latest</option>
+                    </select>
+                </div>
+                
+                <div class="view-toggles">
+                    <button id="grid-view" class="view-btn active" title="Grid View - Uniform cards in rows">
+                        <span class="btn-icon">⊞</span>
+                        <span class="btn-text">Grid</span>
+                    </button>
+                    <button id="masonry-view" class="view-btn" title="Masonry View - Waterfall layout">
+                        <span class="btn-icon">⋮⋮⋮</span>
+                        <span class="btn-text">Masonry</span>
+                    </button>
+                    <button id="compact-view" class="view-btn" title="Compact View - Small cards, more images">
+                        <span class="btn-icon">▦</span>
+                        <span class="btn-text">Compact</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="slideshow-controls" class="slideshow-controls" style="display: none;">
+                <button id="slideshow-prev" class="slideshow-btn" title="Previous (←)">◀</button>
+                <button id="slideshow-play" class="slideshow-btn" title="Play/Pause (Space)">▶</button>
+                <button id="slideshow-next" class="slideshow-btn" title="Next (→)">▶</button>
+                <button id="slideshow-stop" class="slideshow-btn" title="Stop (Esc)">◼</button>
+                <select id="slideshow-speed" class="slideshow-speed">
+                    <option value="2000">2s</option>
+                    <option value="3000" selected>3s</option>
+                    <option value="5000">5s</option>
+                    <option value="8000">8s</option>
+                </select>
+            </div>
+
+            <div id="search-result"></div>
+            <button id="show-more-btn">Load more</button>
+        </div>
+
+        <div id="favorites-page" class="favorites-page">
+            <div class="favorites-header">
+                <h2>❤️ My Favorites</h2>
+                <div class="favorites-stats">
+                    <span>📸 <span id="total-favorites">0</span> images</span>
+                    <span>❤️ <span id="total-likes">0</span> likes</span>
+                    <span>⬇️ <span id="total-downloads">0</span> downloads</span>
+                </div>
+                
+                <div class="favorites-search">
+                    <input type="text" id="favorites-search" placeholder="Search in favorites...">
+                </div>
+                
+                <div style="margin-top: 1rem;">
+                    <button id="clear-favorites" class="filter-select" style="background: #ef4444; color: white; border: none;">
+                        Clear all
+                    </button>
+                </div>
+            </div>
+            
+            <div id="favorites-grid" class="favorites-grid"></div>
+        </div>
+    </div>
+
+    <div id="image-modal" class="modal">
+        <div class="modal-content"></div>
+    </div>
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <button id="scroll-top" class="scroll-top">↑</button>
+    <div id="confirm-modal" class="confirm-modal">
+        <div class="confirm-content">
+            <span class="close-confirm">&times;</span>
+            <div class="confirm-icon">❓</div>
+            <h3 id="confirm-message">Are you sure?</h3>
+            <div class="confirm-buttons">
+                <button id="confirm-yes" class="confirm-btn confirm-yes">Yes, clear all</button>
+                <button id="confirm-no" class="confirm-btn confirm-no">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
